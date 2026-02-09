@@ -111,6 +111,8 @@
 
     creerDeck();
 
+    
+
     function tirerCarte() {
 
         if (deck.length === 0) {
@@ -127,9 +129,18 @@
 
         setTimeout(() => {
             result.textContent = carte;
+
+            // Détection couleur carte
+            if (carte.includes("♥") || carte.includes("♦")) {
+                result.style.color = "red";
+            } else {
+                result.style.color = "black";
+            }
+
             card.classList.add("flip");
         }, 200);
     }
+
 
     // flip au clic sur la carte
     document.getElementById("card").addEventListener("click", tirerCarte);
